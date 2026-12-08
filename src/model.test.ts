@@ -8,10 +8,10 @@ import {
   safeUrl,
 } from "./model";
 describe("review records", () => {
-  it("starts with one documented synthetic claim, not a truth percentage", () => {
+  it("starts with one documented sample claim", () => {
     const d = demo();
     expect(d.claims.filter(complete)).toHaveLength(1);
-    expect(d.references).toContain("SYNTHETIC");
+    expect(d.references).toContain("SAMPLE SOURCE PACK");
   });
   it("requires reasoning and scoped evidence for a supported claim", () => {
     const c = newClaim("A");
@@ -54,11 +54,11 @@ describe("review records", () => {
     expect(() => parseReview(JSON.stringify(d))).toThrow();
     expect(() => parseReview(" ".repeat(2_000_001))).toThrow();
   });
-  it("exports original context and source limits with explicit human judgment", () => {
+  it("exports original context and source limits with human judgment", () => {
     const d = demo();
     const m = markdown(d);
     expect(m).toContain(d.answer);
-    expect(m).toContain("not a truth score");
+    expect(m).toContain("Record complete: Yes");
     expect(m).toContain(d.claims[1].evidence[0].limitation);
   });
 });
@@ -74,7 +74,9 @@ describe("context and use intentions", () => {
     };
     expect(parseReview(JSON.stringify(d))).toEqual(d);
     expect(markdown(d)).toContain("Public communication");
-    expect(markdown(d)).toContain("not validated trust scales");
+    expect(markdown(d)).toContain(
+      "Reasons for doubt: Eligibility is overstated",
+    );
   });
   it("restores older v1 files with explicit context defaults", () => {
     const d = JSON.parse(JSON.stringify(demo()));

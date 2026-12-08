@@ -62,9 +62,9 @@ test("research boundaries and mobile layout remain usable", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("button", { name: "Research & boundaries" }).click();
+  await page.getByRole("button", { name: "Research notes" }).click();
   await expect(
-    page.getByRole("heading", { name: "What remains a hypothesis" }),
+    page.getByRole("heading", { name: "Planned experiment" }),
   ).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -130,7 +130,7 @@ test("valid exported JSON restores evidence, context, and intentions", async ({
   ).toHaveValue("Use with qualification");
   await page.getByRole("button", { name: /02 Supported/ }).click();
   await expect(page.getByLabel("Source title")).toHaveValue(
-    "Synthetic municipal notice · excerpt B",
+    "Municipal notice · excerpt B",
   );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

@@ -71,9 +71,7 @@ function ReplacementDialog({
       }}
     >
       <h2 id="dialogTitle">
-        {kind === "demo"
-          ? "Replace with synthetic demo?"
-          : "Clear this workspace?"}
+        {kind === "demo" ? "Load sample scenario?" : "Clear this workspace?"}
       </h2>
       <p>
         This replaces your current local record. Export it first if you want to
@@ -106,9 +104,9 @@ function App() {
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(review));
-      setSaved("Saved on this browser");
+      setSaved("Saved in browser");
     } catch {
-      setSaved("Storage unavailable — export to keep your work");
+      setSaved("Storage unavailable: export to keep your work");
     }
   }, [review]);
   const active = review.claims.find((c) => c.id === selected);
@@ -155,7 +153,7 @@ function App() {
         return;
       setReview(next);
       setSelected(next.claims[0]?.id || "");
-      setNotice("Review imported. All judgments remain user-authored.");
+      setNotice("Review imported.");
     } catch (e) {
       setNotice(e instanceof Error ? e.message : "Import failed.");
     }
@@ -183,47 +181,47 @@ function App() {
         <div className="hero">
           <div>
             <div className="eyebrow">
-              HUMAN–AI INTERACTION / RESEARCH THROUGH DESIGN
+              HUMAN COMPUTER INTERACTION · VERIFICATION WORKSPACE
             </div>
             <h1>
-              Make the evidence visible.
+              Check each claim.
               <br />
-              <span>Keep the judgment yours.</span>
+              <span>Keep source limits in view.</span>
             </h1>
             <p>
-              A workspace for examining AI-generated answers, one claim at a
-              time.
+              A workspace for reviewing AI answers one claim at a time.
               <br />
-              Trace sources, weigh uncertainty, and document your reasoning.
+              Attach source excerpts, note missing context, and record reasons
+              for trust and doubt separately.
             </p>
           </div>
           <aside className="heroAside">
             <FlaskConical size={23} />
-            <strong>A question, not a promise.</strong>
+            <strong>Research question</strong>
             <p>
-              Can structured evidence review support more discerning AI use
-              without excessive effort?
+              How does structured claim and evidence review compare with plain
+              notes on judgment quality and verification effort?
             </p>
-            <span>Implemented prototype · Not user evaluated</span>
+            <span>React &amp; TypeScript · Study protocol in docs</span>
           </aside>
         </div>
         <section className="lineage" aria-label="Research trajectory">
           <article>
-            <span>01 / RESEARCH FOUNDATION</span>
-            <strong>Beyond the Aggregate: Trust and Distrust in Generative AI Across Technical Reddit Communities and Time</strong>
+            <span>01 / EMPIRICAL AUDIT</span>
+            <strong>LLM Annotation &amp; AI Trust Discourse on Reddit</strong>
             <p>
-              8,519 classified records across five technical communities.
-              Discourse labels do not measure personal trust.
+              Audited 230,567 Reddit posts across 39 communities and seven
+              OpenAI configurations alongside 2,633 human annotations.
             </p>
             <a
-              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698"
+              href="https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/"
               target="_blank"
               rel="noreferrer"
             >
-              Read Paper ↗
+              Audit Demo ↗
             </a>{" "}
             <a
-              href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis"
+              href="https://github.com/ivyhongzhan/llm-labels-trust-reddit"
               target="_blank"
               rel="noreferrer"
             >
@@ -231,28 +229,28 @@ function App() {
             </a>
           </article>
           <article>
-            <span>02 / RESEARCH GAP</span>
-            <strong>From expression to practice</strong>
+            <span>02 / NEXT QUESTION</span>
+            <strong>From community text to individual verification</strong>
             <p>
-              How people examine evidence and decide whether to use an AI answer
-              was not measured in{" "}
-              <em>Beyond the Aggregate: Trust and Distrust in Generative AI Across Technical Reddit Communities and Time</em>.
+              Corpus labels show how trust dimensions vary across forums, while
+              individual verification requires observing how people inspect
+              claims and sources.
             </p>
           </article>
           <article>
-            <span>03 / THIS PROTOTYPE</span>
-            <strong>Make review inspectable</strong>
+            <span>03 / WORKSPACE DESIGN</span>
+            <strong>Claim review with source limits</strong>
             <p>
-              Separate source evidence, human judgment, and intended use.
-              Compare two proposed use contexts.
+              Decompose an answer into claims, link supporting or challenging
+              excerpts, and separate reasons to trust from reasons to doubt.
             </p>
           </article>
           <article>
-            <span>04 / FUTURE STUDY</span>
-            <strong>Test quality and effort</strong>
+            <span>04 / EXPERIMENTAL PROTOCOL</span>
+            <strong>Compare quality and effort</strong>
             <p>
-              Compare a structured workflow with free-form notes. Context
-              effects are hypotheses, not Reddit findings.
+              Randomized study design contrasting structured claim review with
+              plain notes across personal planning and public communication.
             </p>
           </article>
         </section>
@@ -267,9 +265,9 @@ function App() {
             className={tab === "research" ? "navActive" : ""}
             onClick={() => setTab("research")}
           >
-            Research & boundaries
+            Research notes
           </button>
-          <span>Local-first · No API key · No AI requests</span>
+          <span>Saved locally in browser · JSON &amp; Markdown export</span>
         </nav>
         {notice && (
           <div role="status" className="notice">
@@ -284,91 +282,76 @@ function App() {
         )}
         {tab === "research" ? (
           <section className="research">
-            <div className="eyebrow">RESEARCH BRIEF</div>
-            <h2>From discourse to observable review practices</h2>
+            <div className="eyebrow">RESEARCH NOTES</div>
+            <h2>From corpus measurement to individual verification</h2>
             <p>
-              <strong>Prior research:</strong>{" "}
-              <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698">
-                Beyond the Aggregate: Trust and Distrust in Generative AI Across
-                Technical Reddit Communities and Time
+              <strong>Companion empirical studies:</strong>{" "}
+              <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit">
+                How LLM Labels Change Comparisons of Trust Discourse Across
+                Reddit Communities
               </a>{" "}
-              ·{" "}
+              and{" "}
               <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis">
-                Paper code
+                Pooled Shares Mask Community Reversals in AI Trust Discourse on
+                Reddit
               </a>
-              . Under review at PACM HCI (CSCW), according to the author.
+              .
             </p>
             <p>
-              Hong Zhan’s <em>Beyond the Aggregate</em> describes trust
-              discourse in 8,519 valid classification records from five
-              technical Reddit communities. It does not measure individual
-              trust, reliance, or verification behavior. This prototype proposes
-              a separate empirical direction.
+              Those studies examine how trust and distrust dimensions behave
+              across Reddit communities and LLM annotation setups. This
+              workspace extends that line of work to individual verification:
+              how people inspect claims against source documents before acting
+              on an AI answer.
             </p>
-            <h3>Core research question</h3>
+            <h3>Research question</h3>
             <p>
-              How does a claim–evidence workspace, compared with an answer and
-              free-form notes, affect the quality of evidence-grounded judgments
-              and the effort of reviewing AI-generated informational answers?
+              How does a structured claim and evidence workspace, compared with
+              reading an AI answer alongside plain notes, affect judgment
+              quality and verification effort?
             </p>
             <div className="researchGrid">
               <article>
-                <h3>What is implemented</h3>
+                <h3>Workspace capabilities</h3>
                 <p>
-                  Manual claim selection, editable source records, multiple
-                  evidence relations, explicit uncertainty, local persistence,
-                  and portable review exports.
+                  Claim breakdown, source excerpts with support or challenge
+                  tags, scope limitation notes, explicit unresolved judgments,
+                  local storage, and JSON or Markdown export.
                 </p>
               </article>
               <article>
-                <h3>What remains a hypothesis</h3>
+                <h3>Planned experiment</h3>
                 <p>
-                  Better judgment quality, reduced uncritical acceptance, and
-                  manageable workload. No participants have been recruited and
-                  no effects have been measured.
+                  Two arm randomized comparison against plain notes across
+                  personal planning and public communication tasks, scoring
+                  judgment quality and review effort. Data collection has not
+                  started.
                 </p>
               </article>
             </div>
-            <h3>Design foundations</h3>
+            <h3>Related literature</h3>
             <p>
-              <a href="https://arxiv.org/abs/2102.09692">
-                Buçinca, Malaya & Gajos (2021)
+              <a href="https://doi.org/10.1145/3449287">
+                Buçinca, Malaya &amp; Gajos (2021)
               </a>{" "}
-              motivates testing deliberation alongside effort.{" "}
-              <a href="https://arxiv.org/abs/2006.14779">
+              examine deliberation prompts and cognitive effort in AI assisted
+              decisions.{" "}
+              <a href="https://doi.org/10.1145/3411764.3445717">
                 Bansal et al. (2021)
               </a>{" "}
-              cautions against equating explanations with better joint
-              performance.{" "}
-              <a href="https://doi.org/10.1145/3290605.3300233">
-                Amershi et al. (2019)
+              show why explanations alone can increase acceptance of incorrect
+              advice.{" "}
+              <a href="https://doi.org/10.5465/amr.1998.926620">
+                Lewicki, McAllister &amp; Bies (1998)
               </a>{" "}
-              informs capability disclosure and user correction. These works do
-              not validate this interface.
-            </p>
-            <h3>Four constructs, kept separate</h3>
-            <p>
-              Discourse labels describe released text records. Personal trust
-              attitudes require separate person-level measurement. Verification
-              behavior requires observing what people do. Appropriate reliance
-              requires a task-specific criterion for when using AI advice is
-              warranted. Neither a completed record nor a self-reported use
-              intention establishes any of the other constructs.
-            </p>
-            <h3>Proposed evaluation</h3>
-            <p>
-              A formative usability phase followed by a preregistered randomized
-              comparison with matched source packs. Primary outcome:
-              independently scored evidence-grounded judgment quality. Secondary
-              outcomes: false acceptance, review time, source use, and perceived
-              effort. The full protocol specifies sampling, power planning,
-              blinded coding, confounds, and ethics.
+              motivate recording reasons to trust and reasons to doubt in
+              separate fields.
             </p>
             <a
               className="textLink"
               href="https://github.com/ivyhongzhan/ai-trust-verification/tree/main/docs"
             >
-              Read rationale, study protocol & implementation guide{" "}
+              Read design rationale, study protocol &amp; implementation notes{" "}
               <ArrowUpRight size={16} />
             </a>
           </section>
@@ -381,7 +364,7 @@ function App() {
               </div>
               <div>
                 <button onClick={() => setConfirm("demo")}>
-                  Load synthetic demo
+                  Load sample scenario
                 </button>
                 <label className="button">
                   Import JSON
@@ -409,24 +392,13 @@ function App() {
                 </button>
               </div>
             </div>
-            <div className="boundary">
-              <ShieldCheck size={18} />
-              <p>
-                <strong>You are the reviewer.</strong> The system does not find
-                factual errors, fetch sources, or verify claims. Completion
-                tracks documentation, never truth.
-              </p>
-            </div>
             <section className="contextPanel">
               <div>
-                <div className="eyebrow">
-                  CONTEXTUAL DIFFERENCES / DESIGN HYPOTHESIS
-                </div>
-                <h2>Same answer. Different consequences of use.</h2>
+                <div className="eyebrow">USE CONTEXT</div>
+                <h2>Same answer. Different stakes of use.</h2>
                 <p>
-                  Explore whether intended use changes what you need to check.
-                  These fictional scenarios do not explain community differences
-                  described in the prior research.
+                  Switch between personal planning and public communication to
+                  compare what details require verification before acting.
                 </p>
               </div>
               <label>
@@ -478,7 +450,7 @@ function App() {
                   />
                 </label>
                 <label>
-                  AI-GENERATED ANSWER
+                  AI ANSWER
                   <textarea
                     rows={5}
                     value={review.answer}
@@ -489,8 +461,7 @@ function App() {
                   />
                 </label>
                 <p className="hint">
-                  Editing the answer does not update existing claims. Reconcile
-                  them manually.
+                  Update claims below if you edit the original answer text.
                 </p>
                 <label>
                   REFERENCE MATERIAL <span>OPTIONAL</span>
@@ -500,14 +471,9 @@ function App() {
                     onChange={(e) =>
                       setReview({ ...review, references: e.target.value })
                     }
-                    placeholder="Paste source links, excerpts or context. Nothing is fetched automatically."
+                    placeholder="Paste source links, excerpts, or notes."
                   />
                 </label>
-                <p className="hint">
-                  Demo content is entirely synthetic. Enter only information you
-                  are comfortable storing in this browser. No analytics or
-                  background collection.
-                </p>
                 <details>
                   <summary>How to review an answer</summary>
                   <ol>
@@ -762,20 +728,16 @@ function App() {
                         </select>
                       </label>
                       <label>
-                        REASONING & REMAINING UNCERTAINTY
+                        REASONING &amp; REMAINING UNCERTAINTY
                         <textarea
                           rows={3}
-                          placeholder="What warrants your judgment? What remains unknown?"
+                          placeholder="What supports your judgment? What remains open?"
                           value={active.rationale}
                           onChange={(e) =>
                             patch({ ...active, rationale: e.target.value })
                           }
                         />
                       </label>
-                      <p className="hint">
-                        “Supported” records your assessment of the evidence. The
-                        system does not endorse it.
-                      </p>
                     </div>
                     <div className="recordFooter">
                       <span>
@@ -821,14 +783,11 @@ function App() {
             </div>
             <section className="usePanel">
               <div>
-                <div className="eyebrow">
-                  REFLECT / INTENDED USE, NOT OBSERVED RELIANCE
-                </div>
+                <div className="eyebrow">OVERALL ASSESSMENT</div>
                 <h2>Would you use this answer in this context?</h2>
                 <p>
-                  Trust and distrust can have distinct reasons. Record both
-                  without reducing them to a single score. These optional
-                  reflections are not validated psychological measures.
+                  Record reasons to rely on the answer and reasons for doubt
+                  separately before choosing how to proceed.
                 </p>
               </div>
               <div className="useFields">
@@ -911,8 +870,8 @@ function App() {
           </>
         )}
         <footer>
-          <span>Hong Zhan · Independent research prototype · 2026</span>
-          <span>Designed to make uncertainty inspectable.</span>
+          <span>Hong Zhan · AI Trust &amp; Verification Workspace · 2026</span>
+          <span>Claim review &amp; source evidence ledger</span>
         </footer>
       </main>
       {confirm && (

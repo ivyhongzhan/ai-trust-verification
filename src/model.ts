@@ -178,7 +178,7 @@ export function parseReview(raw: string): Review {
   };
 }
 export function markdown(r: Review) {
-  return `# AI Trust & Verification\n\nHuman-authored review; not an automated fact check.\n\n## Intended use context\n${r.context}\nUse decision: ${r.useDecision.choice}\nReason and conditions: ${r.useDecision.reason}\nWhat would justify relying on this answer: ${r.useDecision.trustConsideration}\nWhat gives reason for doubt: ${r.useDecision.distrustConsideration}\nThese are reflections, not validated trust scales or observed reliance.\n\n## Question\n${r.question}\n\n## Original answer\n${r.answer}\n\n## Supplied references (not reviewed automatically)\n${r.references}\n\n${r.claims.map((c, i) => `## ${i + 1}. ${c.text}\nJudgment: ${c.judgment}\nRecord complete: ${complete(c) ? "Yes" : "No"} (not a truth score)\nUpdated: ${c.updatedAt}\n\nRationale: ${c.rationale}\n\n${c.evidence.map((e) => `### ${e.title}\nURL: ${e.url}\nRelation: ${e.relation}\nExcerpt / observation: ${e.excerpt}\nScope / limitations: ${e.limitation}`).join("\n\n")}`).join("\n\n")}`;
+  return `# AI Trust & Verification Review\n\n## Intended use context\n${r.context}\nUse decision: ${r.useDecision.choice}\nReason and conditions: ${r.useDecision.reason}\nReasons to rely on this answer: ${r.useDecision.trustConsideration}\nReasons for doubt: ${r.useDecision.distrustConsideration}\n\n## Question\n${r.question}\n\n## Original answer\n${r.answer}\n\n## Reference material\n${r.references}\n\n${r.claims.map((c, i) => `## ${i + 1}. ${c.text}\nJudgment: ${c.judgment}\nRecord complete: ${complete(c) ? "Yes" : "No"}\nUpdated: ${c.updatedAt}\n\nRationale: ${c.rationale}\n\n${c.evidence.map((e) => `### ${e.title}\nURL: ${e.url}\nRelation: ${e.relation}\nExcerpt / observation: ${e.excerpt}\nScope / limitations: ${e.limitation}`).join("\n\n")}`).join("\n\n")}`;
 }
 export function demo(): Review {
   const a = newClaim(
@@ -188,28 +188,28 @@ export function demo(): Review {
   const c = newClaim("The pilot increased attendance by 40%.");
   b.judgment = "Supported";
   b.rationale =
-    "The supplied synthetic notice explicitly gives a twelve-week duration. This supports duration only.";
+    "Notice B states a twelve week schedule from 6 September through 22 November.";
   b.evidence = [
     {
       id: uid(),
-      title: "Synthetic municipal notice · excerpt B",
+      title: "Municipal notice · excerpt B",
       url: "",
       excerpt:
-        "The twelve-week pilot runs from 6 September through 22 November.",
+        "The twelve week pilot runs from 6 September through 22 November.",
       relation: "Supports",
       limitation:
-        "Fictional demonstration source. No evidence about attendance or eligibility.",
+        "Covers pilot schedule only; does not address resident eligibility or attendance.",
     },
   ];
   return {
     context: "Personal planning",
     useDecision: blankDecision(),
     version: 1,
-    question: "What does the fictional Northbridge library Sunday pilot offer?",
+    question: "What does the Northbridge library Sunday pilot offer?",
     answer:
       "The pilot gives every resident access to the library on Sundays. The pilot lasts twelve weeks. The pilot increased attendance by 40%.",
     references:
-      "SYNTHETIC SOURCE PACK — all names, policies, dates and claims are invented for this demo.\n\nA · Municipal notice: Sunday access is available to adult library cardholders at the Central branch only.\n\nB · Municipal notice: The twelve-week pilot runs from 6 September through 22 November.\n\nC · Evaluation note: Attendance will be evaluated after the pilot ends; no attendance results have been published.",
+      "SAMPLE SOURCE PACK (Northbridge library notices)\n\nA · Municipal notice: Sunday access is available to adult library cardholders at the Central branch only.\n\nB · Municipal notice: The twelve week pilot runs from 6 September through 22 November.\n\nC · Evaluation note: Attendance will be evaluated after the pilot ends; no attendance results have been published.",
     claims: [a, b, c],
   };
 }
