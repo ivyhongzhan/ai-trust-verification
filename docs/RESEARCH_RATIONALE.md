@@ -5,7 +5,7 @@ Hong Zhan · 2026
 
 ## Motivation
 
-In my studies of AI trust discussions across Reddit communities ([`llm-labels-trust-reddit`](https://github.com/ivyhongzhan/llm-labels-trust-reddit) and [`genai-trust-reddit-analysis`](https://github.com/ivyhongzhan/genai-trust-reddit-analysis)), I examined how automated and human annotations capture dimensions of trust and distrust across thousands of posts. While corpus analysis clarifies measurement validity and community differences, text archives cannot capture what happens when a person sits down with an AI response, checks sources, and decides whether to act on it.
+In my studies of AI trust discussions across Reddit communities ([*How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities*](https://github.com/ivyhongzhan/llm-labels-trust-reddit), under review at *PACM HCI (CSCW)*, and [*Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit*](https://github.com/ivyhongzhan/genai-trust-reddit-analysis), under review at *Journal of Computational Social Science*), I examined how automated and human annotations capture dimensions of trust and distrust across thousands of posts. While corpus analysis clarifies measurement validity and community differences, text archives cannot capture what happens when a person sits down with an AI response, checks sources, and decides whether to act on it.
 
 This prototype moves from corpus measurement to interactive verification:
 

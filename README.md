@@ -8,7 +8,7 @@ A React and TypeScript workspace for checking AI answers one claim at a time, bu
 
 ## Overview
 
-In my empirical audits of AI trust discussions on Reddit ([CSCW audit](https://github.com/ivyhongzhan/llm-labels-trust-reddit) and [JCSS study](https://github.com/ivyhongzhan/genai-trust-reddit-analysis)), trust and distrust operate as distinct dimensions rather than opposite ends of a single rating, while aggregate community labels cannot show how an individual verifies a specific AI answer before acting on it.
+In my empirical audits of AI trust discussions on Reddit ([*How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities*](https://github.com/ivyhongzhan/llm-labels-trust-reddit), under review at *PACM HCI (CSCW)*, and [*Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit*](https://github.com/ivyhongzhan/genai-trust-reddit-analysis), under review at *Journal of Computational Social Science*), trust and distrust operate as distinct dimensions rather than opposite ends of a single rating, while aggregate community labels cannot show how an individual verifies a specific AI answer before acting on it.
 
 I built **AI Trust & Verification Workspace** to examine that review process at the individual level:
 
@@ -32,7 +32,7 @@ I built **AI Trust & Verification Workspace** to examine that review process at 
 
 ## Experimental study protocol
 
-Alongside the workspace, [`docs/STUDY_PROTOCOL.md`](docs/STUDY_PROTOCOL.md) specifies a randomized experiment comparing this structured workspace against plain note taking across personal planning and public communication tasks, scoring both judgment quality and review effort. Data collection has not started yet.
+Alongside the workspace, [`docs/STUDY_PROTOCOL.md`](docs/STUDY_PROTOCOL.md) specifies a randomized study protocol and sample scenario materials comparing this structured workspace against plain note taking across personal planning and public communication tasks, scoring both judgment quality and review effort. Participant recruitment and data collection have not started yet.
 
 ## Local development
 
