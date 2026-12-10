@@ -180,19 +180,11 @@ function App() {
       <main>
         <div className="hero">
           <div>
-            <div className="eyebrow">
-              HUMAN COMPUTER INTERACTION · VERIFICATION WORKSPACE
-            </div>
-            <h1>
-              Check each claim.
-              <br />
-              <span>Keep source limits in view.</span>
-            </h1>
+            <h1>Claim-level verification workspace</h1>
             <p>
-              A workspace for reviewing AI answers one claim at a time.
-              <br />
-              Attach source excerpts, note missing context, and record reasons
-              for trust and doubt separately.
+              Review an AI-generated answer sentence by sentence against source
+              documents—tracking what each source actually covers, what it
+              leaves out, and why you would or wouldn&apos;t rely on it.
             </p>
           </div>
           <aside className="heroAside">
@@ -202,58 +194,15 @@ function App() {
               How does structured claim and evidence review compare with plain
               notes on judgment quality and verification effort?
             </p>
-            <span>React &amp; TypeScript · Study protocol in docs</span>
+            <a
+              href="https://github.com/ivyhongzhan/ai-trust-verification/tree/main/docs"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Study protocol &amp; docs ↗
+            </a>
           </aside>
         </div>
-        <section className="lineage" aria-label="Research trajectory">
-          <article>
-            <span>01 / EMPIRICAL AUDIT</span>
-            <strong>LLM Annotation &amp; AI Trust Discourse on Reddit</strong>
-            <p>
-              Audited 230,567 Reddit posts across 39 communities and seven
-              OpenAI configurations alongside 2,633 human annotations.
-            </p>
-            <a
-              href="https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Audit Demo ↗
-            </a>{" "}
-            <a
-              href="https://github.com/ivyhongzhan/llm-labels-trust-reddit"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Code ↗
-            </a>
-          </article>
-          <article>
-            <span>02 / NEXT QUESTION</span>
-            <strong>From community text to individual verification</strong>
-            <p>
-              Corpus labels show how trust dimensions vary across forums, while
-              individual verification requires observing how people inspect
-              claims and sources.
-            </p>
-          </article>
-          <article>
-            <span>03 / WORKSPACE DESIGN</span>
-            <strong>Claim review with source limits</strong>
-            <p>
-              Decompose an answer into claims, link supporting or challenging
-              excerpts, and separate reasons to trust from reasons to doubt.
-            </p>
-          </article>
-          <article>
-            <span>04 / EXPERIMENTAL PROTOCOL</span>
-            <strong>Compare quality and effort</strong>
-            <p>
-              Randomized study design contrasting structured claim review with
-              plain notes across personal planning and public communication.
-            </p>
-          </article>
-        </section>
         <nav aria-label="Main navigation">
           <button
             className={tab === "workspace" ? "navActive" : ""}
@@ -312,23 +261,80 @@ function App() {
             </p>
             <div className="researchGrid">
               <article>
-                <h3>Workspace capabilities</h3>
+                <h3>What this prototype tracks</h3>
                 <p>
-                  Claim breakdown, source excerpts with support or challenge
-                  tags, scope limitation notes, explicit unresolved judgments,
-                  local storage, and JSON or Markdown export.
+                  Each review breaks an answer into individual claims, pairs
+                  them with source excerpts (tagged as supporting, challenging,
+                  or context) and scope limitations, and lets reviewers mark
+                  claims as unresolved. Everything stays in browser storage and
+                  exports to JSON or Markdown.
                 </p>
               </article>
               <article>
                 <h3>Planned experiment</h3>
                 <p>
-                  Two arm randomized comparison against plain notes across
-                  personal planning and public communication tasks, scoring
-                  judgment quality and review effort. Data collection has not
-                  started.
+                  We plan to run a two-arm randomized study comparing this
+                  workspace against reading an AI answer with a plain notepad.
+                  Participants will review answers for both a personal planning
+                  task and a public communication task, and we will measure
+                  judgment accuracy and time/effort spent. Data collection has
+                  not started yet.
                 </p>
               </article>
             </div>
+            <h3>Research trajectory</h3>
+            <section className="lineage" aria-label="Research trajectory">
+              <article>
+                <span>01 · PRIOR REDDIT AUDIT</span>
+                <strong>
+                  LLM Annotation &amp; AI Trust Discourse on Reddit
+                </strong>
+                <p>
+                  Audited 230,567 Reddit posts across 39 communities and seven
+                  OpenAI configurations alongside 2,633 human annotations.
+                </p>
+                <a
+                  href="https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Audit Demo ↗
+                </a>{" "}
+                <a
+                  href="https://github.com/ivyhongzhan/llm-labels-trust-reddit"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Code ↗
+                </a>
+              </article>
+              <article>
+                <span>02 · FROM FORUM DATA TO LAB TASK</span>
+                <strong>Why move to individual verification</strong>
+                <p>
+                  Reddit threads tell us how people talk about AI trust broadly,
+                  not how they actually check an answer when they have to act on
+                  it.
+                </p>
+              </article>
+              <article>
+                <span>03 · PROTOTYPE INTERFACE</span>
+                <strong>Claim review with source limits</strong>
+                <p>
+                  Splits an answer into individual claims and asks reviewers to
+                  log source scope alongside trust and doubt reasons.
+                </p>
+              </article>
+              <article>
+                <span>04 · PLANNED EVALUATION</span>
+                <strong>Compare quality and effort</strong>
+                <p>
+                  Two-arm study (structured workspace vs. plain notes) across
+                  low- and high-stakes tasks. Data collection has not started
+                  yet.
+                </p>
+              </article>
+            </section>
             <h3>Related literature</h3>
             <p>
               <a href="https://doi.org/10.1145/3449287">
@@ -395,10 +401,11 @@ function App() {
             <section className="contextPanel">
               <div>
                 <div className="eyebrow">USE CONTEXT</div>
-                <h2>Same answer. Different stakes of use.</h2>
+                <h2>Task context</h2>
                 <p>
                   Switch between personal planning and public communication to
-                  compare what details require verification before acting.
+                  see how the bar for verification changes for the exact same
+                  answer.
                 </p>
               </div>
               <label>
@@ -466,7 +473,7 @@ function App() {
                 <label>
                   REFERENCE MATERIAL <span>OPTIONAL</span>
                   <textarea
-                    rows={8}
+                    rows={10}
                     value={review.references}
                     onChange={(e) =>
                       setReview({ ...review, references: e.target.value })
@@ -477,13 +484,23 @@ function App() {
                 <details>
                   <summary>How to review an answer</summary>
                   <ol>
-                    <li>Add specific, independently checkable claims.</li>
                     <li>
-                      Read sources and record both supporting and challenging
-                      evidence.
+                      Break the answer into specific claims you can check one by
+                      one.
                     </li>
-                    <li>Explain your judgment. Leave uncertainty visible.</li>
-                    <li>Export a review you can revisit.</li>
+                    <li>
+                      Log excerpts that either support or contradict each claim,
+                      and note what the source doesn&apos;t cover.
+                    </li>
+                    <li>
+                      Write down your judgment—marking a claim
+                      &ldquo;Unresolved&rdquo; is fine when the evidence
+                      isn&apos;t there.
+                    </li>
+                    <li>
+                      Export your review as JSON or Markdown if you want to save
+                      a copy.
+                    </li>
                   </ol>
                 </details>
               </section>
@@ -786,8 +803,9 @@ function App() {
                 <div className="eyebrow">OVERALL ASSESSMENT</div>
                 <h2>Would you use this answer in this context?</h2>
                 <p>
-                  Record reasons to rely on the answer and reasons for doubt
-                  separately before choosing how to proceed.
+                  Before deciding whether to use this answer, write down what
+                  speaks in its favor and what still feels uncertain in separate
+                  boxes.
                 </p>
               </div>
               <div className="useFields">
