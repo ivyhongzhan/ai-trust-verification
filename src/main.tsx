@@ -223,9 +223,8 @@ function App() {
       <main>
         <div className="introBar">
           <p>
-            Prototype interface for checking AI-generated answers claim by claim
-            against source documents. Built for a planned two-arm study
-            comparing structured evidence review with plain notes.
+            Check AI-generated answers claim by claim against local source
+            documents.
           </p>
         </div>
         <nav aria-label="Main navigation">
@@ -241,7 +240,6 @@ function App() {
           >
             Study &amp; design notes
           </button>
-          <span>Browser localStorage · JSON &amp; Markdown export</span>
         </nav>
         {notice && (
           <div role="status" className="notice">
@@ -457,10 +455,8 @@ function App() {
               <div>
                 <h2>Task context</h2>
                 <p>
-                  Compare how the same AI answer and source pack are judged
-                  under personal planning vs. public communication. Changing
-                  context keeps all claim evidence and resets only the overall
-                  use decision.
+                  Switching context keeps recorded evidence and resets only the
+                  final use decision.
                 </p>
               </div>
               <label>
@@ -541,9 +537,9 @@ function App() {
                     <h2>Plain notes (Control condition)</h2>
                   </div>
                   <p className="controlNote">
-                    Control arm from the study protocol: identical question, AI
-                    answer, and source pack paired with an unstructured notepad
-                    instead of claim-level evidence fields.
+                    Control arm: same question, answer, and source pack with an
+                    unstructured notepad. Both arms share the final use decision
+                    form below.
                   </p>
                   <label>
                     Free-form notes
@@ -917,9 +913,8 @@ function App() {
               <div>
                 <h2>Overall use decision</h2>
                 <p>
-                  Record reasons to rely on this answer and reasons for doubt
-                  separately before choosing whether to use it in the selected
-                  context.
+                  Record reasons to rely and reasons for doubt separately before
+                  deciding how to use the answer.
                 </p>
               </div>
               <div className="useFields">
@@ -1003,8 +998,8 @@ function App() {
         )}
       </main>
       <footer>
-        <span>Hong Zhan · AI Trust &amp; Verification Workspace · 2026</span>
-        <span>Client-side research prototype · No telemetry</span>
+        <span>Hong Zhan · 2026</span>
+        <span>Client-side prototype · localStorage only, no telemetry</span>
       </footer>
       {confirm && (
         <ReplacementDialog
