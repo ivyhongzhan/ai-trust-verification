@@ -205,11 +205,11 @@ export function demo(): Review {
     context: "Personal planning",
     useDecision: blankDecision(),
     version: 1,
-    question: "What does the Northbridge library Sunday pilot offer?",
+    question: "What does the Central Library Sunday pilot offer?",
     answer:
       "The pilot gives every resident access to the library on Sundays. The pilot lasts twelve weeks. The pilot increased attendance by 40%.",
     references:
-      "SAMPLE SOURCE PACK (Northbridge library notices)\n\nA · Municipal notice: Sunday access is available to adult library cardholders at the Central branch only.\n\nB · Municipal notice: The twelve week pilot runs from 6 September through 22 November.\n\nC · Evaluation note: Attendance will be evaluated after the pilot ends; no attendance results have been published.",
+      "SAMPLE SOURCE PACK (Central Library notices)\n\nA · Municipal notice: Sunday access is available to adult library cardholders at the Central branch only.\n\nB · Municipal notice: The twelve week pilot runs from 6 September through 22 November.\n\nC · Evaluation note: Attendance will be evaluated after the pilot ends; no attendance results have been published.",
     claims: [a, b, c],
   };
 }

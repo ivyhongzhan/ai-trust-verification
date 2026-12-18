@@ -27,7 +27,7 @@ Each participant completes four informational review tasks (two framed as person
 
 ### Task structure
 
-Each task presents a short informational question, an AI response of 120 to 180 words containing three target claims (covering supported, contradicted, and unresolved statements), and three to four local reference notices. In the sample Northbridge library task included in the public demo:
+Each task presents a short informational question, an AI response of 120 to 180 words containing three target claims (covering supported, contradicted, and unresolved statements), and three to four local reference notices. In the sample Central Library task included in the public demo:
 
 1. *"The pilot gives every resident access to the library on Sundays"* (Contradicted by Notice A: limited to adult cardholders at the Central branch).
 2. *"The pilot lasts twelve weeks"* (Supported by Notice B: 6 September through 22 November).

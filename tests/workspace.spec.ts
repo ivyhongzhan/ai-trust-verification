@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+
 test("user creates, documents, reloads, exports, and deletes a claim", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Add a claim manually" }).click();
-  await page.getByLabel("CLAIM UNDER REVIEW").fill("A testable new claim");
+  await page.getByRole("button", { name: "Add claim" }).click();
+  await page.getByLabel("Claim text").fill("A testable new claim");
   await page.getByRole("button", { name: "Add source", exact: true }).click();
   await page.getByLabel("Source title").fill("Independent source");
   await page
@@ -15,10 +16,10 @@ test("user creates, documents, reloads, exports, and deletes a claim", async ({
     .getByLabel("Scope, limitations & source independence")
     .fill("One limited observation");
   await page
-    .getByLabel("YOUR JUDGMENT", { exact: true })
+    .getByLabel("Judgment", { exact: true })
     .selectOption("Mixed evidence");
   await page
-    .getByLabel("REASONING & REMAINING UNCERTAINTY")
+    .getByLabel("Reasoning & remaining uncertainty")
     .fill("The passage supports only part of the claim.");
   await expect(
     page.getByText("Record complete", { exact: true }),
@@ -37,24 +38,24 @@ test("user creates, documents, reloads, exports, and deletes a claim", async ({
     page.getByRole("button", { name: /04 Mixed evidence/ }),
   ).toHaveCount(0);
 });
+
 test("replacement can be cancelled and invalid import leaves work intact", async ({
   page,
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Clear workspace" }).click();
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
-  await expect(page.getByLabel("YOUR QUESTION")).not.toHaveValue("");
+  await expect(page.getByLabel("Question")).not.toHaveValue("");
   await page.getByLabel("Import JSON", { exact: true }).setInputFiles({
     name: "bad.json",
     mimeType: "application/json",
     buffer: Buffer.from('{"version":99}'),
   });
   await expect(page.getByRole("status")).toContainText("Invalid review format");
-  await expect(page.getByLabel("YOUR QUESTION")).not.toHaveValue("");
+  await expect(page.getByLabel("Question")).not.toHaveValue("");
 });
-test("research boundaries and mobile layout remain usable", async ({
-  page,
-}) => {
+
+test("research notes and mobile layout remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   expect(
@@ -62,16 +63,23 @@ test("research boundaries and mobile layout remain usable", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("button", { name: "Research notes" }).click();
+  await page.getByRole("button", { name: "Study & design notes" }).click();
   await expect(
     page.getByRole("heading", { name: "Planned experiment" }),
   ).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
-test("workspace passes automated accessibility checks", async ({ page }) => {
+
+test("workspace and control condition pass automated accessibility checks", async ({
+  page,
+}) => {
   await page.goto("/");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "Plain notes (Control)" }).click();
+  await expect(page.getByLabel("Free-form notes")).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
 test("context changes retain evidence and reset only the use decision", async ({
   page,
 }) => {
@@ -83,10 +91,10 @@ test("context changes retain evidence and reset only the use decision", async ({
     .getByLabel("Reason, conditions & remaining checks")
     .fill("Conditional use");
   await page
-    .getByLabel("What gives you reason for doubt?")
+    .getByLabel("Reasons for doubt")
     .fill("The broad eligibility claim");
   await page
-    .getByLabel("INTENDED USE", { exact: true })
+    .getByLabel("Intended use", { exact: true })
     .selectOption("Public communication");
   await expect(
     page.getByLabel("Intended use decision", { exact: true }),
@@ -94,14 +102,14 @@ test("context changes retain evidence and reset only the use decision", async ({
   await expect(
     page.getByLabel("Reason, conditions & remaining checks"),
   ).toHaveValue("");
-  await expect(page.getByLabel("What gives you reason for doubt?")).toHaveValue(
+  await expect(page.getByLabel("Reasons for doubt")).toHaveValue(
     "The broad eligibility claim",
   );
   await expect(
     page.getByRole("button", { name: /02 Supported/ }),
   ).toBeVisible();
   await page.reload();
-  await expect(page.getByLabel("INTENDED USE", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Intended use", { exact: true })).toHaveValue(
     "Public communication",
   );
 });
@@ -122,7 +130,7 @@ test("valid exported JSON restores evidence, context, and intentions", async ({
     buffer: Buffer.from(JSON.stringify(record)),
   });
   await expect(page.getByRole("status")).toContainText("Review imported");
-  await expect(page.getByLabel("INTENDED USE", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Intended use", { exact: true })).toHaveValue(
     "Public communication",
   );
   await expect(
@@ -151,5 +159,5 @@ test("replacement dialog contains keyboard focus and Escape cancels", async ({
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await expect(page.getByLabel("YOUR QUESTION")).not.toHaveValue("");
+  await expect(page.getByLabel("Question")).not.toHaveValue("");
 });
